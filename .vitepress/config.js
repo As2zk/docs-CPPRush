@@ -10,12 +10,13 @@ export default defineConfig({
   ],
   
   themeConfig: {
-    logo: '/logo.png',
+    logo: '/images/logo.png',
     
     nav: [
       { text: '首页', link: '/' },
       { text: '项目介绍', link: '/intro' },
       { text: '安装说明', link: '/installation' },
+      { text: '自助授权', link: 'https://cppticketpolicy.ahanszkmiku.com/' },
       { text: '使用指南', 
         items: [
           { text: '基础使用', link: '/useguide/usage' },
@@ -23,7 +24,7 @@ export default defineConfig({
         ]
       },
       { text: '隐私安全', link: '/useguide/privacy-security' },
-      { text: 'GitHub', link: 'https://github.com/Hanzzkj652/CPPRush' }
+      { text: '发行版', link: 'https://github.com/As2zk/CPPRush/releases' }
     ],
     
     // 修改为全局侧边栏配置
@@ -89,12 +90,12 @@ export default defineConfig({
     
     // 其他配置保持不变
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/Hanzzkj652/CPPRush' }
+      { icon: 'github', link: 'https://github.com/As2zk/CPPRush' }
     ],
     
     footer: {
-      message: '基于MIT许可发布',
-      copyright: 'Copyright © 2024-2025 CPPRush团队'
+      message: 'CPPRush 为闭源软件，仅公开发布发行版',
+      copyright: 'Copyright © 2024-2026 cppticket（As2zk 名下）'
     },
     
     search: {

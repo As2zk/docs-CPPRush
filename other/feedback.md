@@ -1,16 +1,10 @@
 # 问题反馈与记录
 
 ::: tip
-> 如需反馈，请优先提交[Issues](https://github.com/Hanzzkj652/CPPRush/issues)
+> 如需反馈，请优先提交[Issues](https://github.com/As2zk/CPPRush/issues)
 
 > 若无法解决，请及时[联系我们](/other/contact-us.md)，我们会尽快解决。
 :::
-
-<div class="page-background">
-  <div class="wave"></div>
-  <div class="wave"></div>
-  <div class="wave"></div>
-</div>
 
 <div class="status-card">
   <h2>项目状态</h2>
@@ -143,60 +137,13 @@
   最后更新: <span class="update-date">2025-04-06</span>
 </div>
 
-<style>
-/* 背景动画 */
-.page-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  overflow: hidden;
-  opacity: 0.3;
-}
-
-.wave {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 100px;
-  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%2342b883" fill-opacity="0.3" d="M0,192L60,202.7C120,213,240,235,360,224C480,213,600,171,720,170.7C840,171,960,213,1080,213.3C1200,213,1320,171,1380,149.3L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path></svg>');
-  background-size: 1440px 100px;
-  animation: wave 10s linear infinite;
-}
-
-.wave:nth-child(2) {
-  bottom: 10px;
-  opacity: 0.5;
-  animation: wave 8s linear infinite reverse;
-}
-
-.wave:nth-child(3) {
-  bottom: 20px;
-  opacity: 0.2;
-  animation: wave 6s linear infinite;
-}
-
-@keyframes wave {
-  0% { background-position-x: 0; }
-  100% { background-position-x: 1440px; }
-}
-
+<style scoped>
 /* 状态卡片 */
 .status-card {
   background: var(--vp-c-bg-soft);
   border-radius: 10px;
   padding: 20px;
   margin: 20px 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-}
-
-.status-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
 }
 
 .status-indicators {
@@ -225,11 +172,10 @@
   border-radius: 4px;
   margin-right: 8px;
   position: relative;
-  transition: all 0.3s ease;
 }
 
 .checkbox input[type="checkbox"]:checked {
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--vp-button-brand-bg);
 }
 
 .checkbox input[type="checkbox"]:checked::after {
@@ -251,24 +197,18 @@
 
 .feedback-column {
   flex: 1;
-  min-width: 250px;
+  min-width: min(250px, 100%);
   padding: 20px;
   border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-}
-
-.feedback-column:hover {
-  transform: translateY(-5px);
 }
 
 .positive {
-  background: linear-gradient(135deg, rgba(66, 184, 131, 0.1), rgba(66, 184, 131, 0.2));
+  background: var(--vp-c-bg-soft);
   border-left: 4px solid var(--vp-c-brand-1);
 }
 
 .negative {
-  background: linear-gradient(135deg, rgba(237, 60, 80, 0.1), rgba(237, 60, 80, 0.2));
+  background: var(--vp-c-bg-soft);
   border-left: 4px solid var(--vp-c-danger-1);
 }
 
@@ -296,31 +236,6 @@
   color: var(--vp-c-danger-1);
 }
 
-.highlight {
-  position: relative;
-  z-index: 1;
-}
-
-.highlight::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background-color: rgba(66, 184, 131, 0.3);
-  z-index: -1;
-  transition: height 0.3s ease;
-}
-
-.negative .highlight::after {
-  background-color: rgba(237, 60, 80, 0.3);
-}
-
-.feature-list li:hover .highlight::after {
-  height: 100%;
-}
-
 /* 时间线 */
 .timeline {
   position: relative;
@@ -342,7 +257,6 @@
   position: relative;
   margin-bottom: 30px;
   padding-left: 30px;
-  transition: all 0.3s ease;
 }
 
 .timeline-item::before {
@@ -359,7 +273,7 @@
 }
 
 .timeline-item.complete::before {
-  background: var(--vp-c-brand-1);
+  background: var(--vp-button-brand-bg);
   border-color: var(--vp-c-brand-1);
 }
 
@@ -378,7 +292,6 @@
   background: var(--vp-c-bg-soft);
   border-radius: 8px;
   padding: 15px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .timeline-content h4 {
@@ -399,7 +312,7 @@
 
 .status-badge.in-progress {
   background-color: rgba(255, 189, 46, 0.2);
-  color: #d6a105;
+  color: var(--vp-c-warning-1);
 }
 
 .status-badge.planned {
@@ -422,15 +335,7 @@
   border-radius: 8px;
   padding: 12px 15px;
   flex: 1;
-  min-width: 200px;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.info-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  background: linear-gradient(135deg, var(--vp-c-bg-soft), rgba(66, 184, 131, 0.1));
+  min-width: min(200px, 100%);
 }
 
 .info-icon {
@@ -472,7 +377,7 @@
 }
 
 .todo-item input[type="checkbox"]:checked {
-  background-color: var(--vp-c-brand-1);
+  background-color: var(--vp-button-brand-bg);
 }
 
 .todo-item input[type="checkbox"]:checked::after {
@@ -487,7 +392,6 @@
 .todo-item label {
   position: relative;
   cursor: pointer;
-  transition: all 0.3s ease;
 }
 
 /* 步骤 */
@@ -505,14 +409,13 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--vp-c-brand-1);
+  background: var(--vp-button-brand-bg);
   color: white;
   display: flex;
   justify-content: center;
   align-items: center;
   margin-right: 15px;
   font-weight: bold;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
 
 .step-content {
@@ -520,12 +423,6 @@
   padding: 10px 15px;
   border-radius: 6px;
   flex-grow: 1;
-  transition: all 0.3s ease;
-}
-
-.step:hover .step-content {
-  transform: translateX(5px);
-  background: linear-gradient(90deg, var(--vp-c-bg-soft), rgba(66, 184, 131, 0.1));
 }
 
 /* 更新日期 */

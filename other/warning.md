@@ -1,5 +1,7 @@
 # ⚠️ 重要警告
 
+本页注意事项与[用户协议](/privacy/eula)、[隐私政策](/privacy/policy)及[隐私与安全规范](/useguide/privacy-security)共同适用于 As2zk 名下 cppticket 的 CPPRush、XM_Ticket、qigumi-ticket 和 BiliRush。具体运行环境及功能要求按相应项目的使用文档适用。
+
 ## 系统要求
 - 请确保您的系统满足最低配置要求
 - 不支持在虚拟机或云服务器环境中运行

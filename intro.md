@@ -1,26 +1,21 @@
 # 📘 CPPRush 项目介绍
 
-::: warning
-⚠️ **重要提示**
-
-**由于CP31申摊期间CPP平台出现服务器宕机问题，且新增了登录验证码机制，目前无法确定CP31抢票时的具体验证措施。** 
-
-为确保您能顺利购票，建议：
-
-1. 同时使用多个购票渠道
-2. **关注B站同类项目[BLT]()(测试中)作为备选方案**
-3. 实时留意官方公告的验证政策更新
-:::
-
-
 ::: tip
-👉 本项目由CPPRush团队开发，旨在帮助用户更高效地购买到心仪的票务
+👉 CPPRush 归属于 [As2zk](https://github.com/As2zk) 名下的 [cppticket](https://github.com/cppticket)，旨在帮助用户更高效地购买到心仪的票务。
 
-🔗 项目地址：[Github地址](https://github.com/Hanzzkj652/CPPRush)
+🔗 项目地址：[As2zk/CPPRush](https://github.com/As2zk/CPPRush)
 
-🌟 项目开源，欢迎各位大佬贡献代码
+CPPRush 当前为闭源软件，仅公开发布[发行版](https://github.com/As2zk/CPPRush/releases)，不公开提供源代码。
 :::
 
+
+## 同类项目
+
+- 小芒平台脚本（抢 CP，作者本人）：[XM_Ticket](https://github.com/cppticket/XM_Ticket)
+- 奇谷米脚本（抢 CP，作者本人）：[qigumi-ticket](https://github.com/cppticket/qigumi-ticket)
+- B站脚本：[BiliRush](https://github.com/As2zk/BiliRush)
+
+CPPRush、XM_Ticket、qigumi-ticket 和 BiliRush 均已统一接入云控与数据上报功能，并共同适用 cppticket 的[用户协议](/privacy/eula)、[隐私政策](/privacy/policy)、[隐私与安全规范](/useguide/privacy-security)及[注意事项](/other/warning)。请在下载、安装或使用任一项目之前阅读相关条款。
 
 ## 🔍 项目背景
 
@@ -44,7 +39,7 @@ CPPRush提供以下主要功能：
 - **⏱️ 时间同步**：通过NTP服务器同步时间，确保抢票时机精准
 - **🤖 自动化操作**：自动完成登录、选票、下单等流程
 - **⚙️ 灵活配置**：可自定义抢票频率、模式和尝试次数
-- **🔐 安全可靠**：本地运行程序，不会窃取或泄露用户敏感信息
+- **云控与数据上报**：程序会接收云端控制信息并向服务端上报数据，使用前请阅读[隐私政策](/privacy/policy)
 
 ## 🎯 适用场景
 
@@ -67,121 +62,41 @@ CPPRush是一个辅助工具，使用时请遵守以下原则：
 - ✅ 使用前请详细阅读使用文档和用户协议
 
 <div class="features">
-  <div class="feature animated-card">
+  <div class="feature">
     <h3>💡 智能抢票</h3>
     <p>智能识别票种信息，自动化完成抢票流程</p>
   </div>
-  <div class="feature animated-card">
+  <div class="feature">
     <h3>🔔 实时通知</h3>
     <p>多种消息推送方式，第一时间获知抢票结果</p>
   </div>
-  <div class="feature animated-card">
+  <div class="feature">
     <h3>📊 数据分析</h3>
     <p>记录抢票过程数据，助您分析最佳抢票策略</p>
   </div>
 </div>
 
-<style>
+<style scoped>
 .features {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 16px;
   margin: 2rem 0;
-  gap: 20px;
 }
+
 .feature {
-  flex: 1;
-  min-width: 250px;
-  background-color: var(--vp-c-bg-soft);
-  border-radius: 8px;
   padding: 20px;
-  transition: all 0.5s ease;
-  position: relative;
-  overflow: hidden;
-}
-.feature::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-  transition: 0.5s;
-}
-.feature:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-}
-.feature:hover::before {
-  left: 100%;
-}
-.animated-card {
-  opacity: 0;
-  animation: fadeInUp 0.8s ease forwards;
-  animation-delay: calc(var(--animation-order, 0) * 0.1s);
-}
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.feature:nth-child(1) { --animation-order: 1; }
-.feature:nth-child(2) { --animation-order: 2; }
-.feature:nth-child(3) { --animation-order: 3; }
-
-h1, h2, h3 {
-  animation: fadeIn 1s ease-out;
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
 }
 
-hr {
-  position: relative;
-  overflow: hidden;
+.feature h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
 }
-hr::after {
-  content: '';
-  position: absolute;
-  left: -100%;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--vp-c-brand-1), transparent);
-  animation: gradientSlide 2s ease infinite;
-}
-@keyframes gradientSlide {
-  to { left: 100%; }
+
+.feature p {
+  margin: 0;
+  color: var(--vp-c-text-2);
 }
 </style>
-
-<script setup>
-import { onMounted, onUnmounted } from 'vue'
-
-let animateOnScroll = () => {}
-
-onMounted(() => {
-  animateOnScroll = () => {
-    const elements = document.querySelectorAll('.animated-card')
-    elements.forEach(element => {
-      const position = element.getBoundingClientRect()
-      if (position.top < window.innerHeight) {
-        element.style.opacity = '1'
-      }
-    })
-  }
-
-  window.addEventListener('scroll', animateOnScroll)
-  // 初始触发一次，处理首屏元素
-  animateOnScroll()
-})
-
-onUnmounted(() => {
-  window.removeEventListener('scroll', animateOnScroll)
-})
-</script>
